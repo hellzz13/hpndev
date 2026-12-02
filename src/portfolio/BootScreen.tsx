@@ -1,3 +1,4 @@
+import { ControlStyles } from "./styles/controls";
 import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 import Image from "next/image";
 import { useEffect } from "react";
@@ -26,7 +27,7 @@ function BootScreen({ onComplete }: BootScreenProps) {
   }, [onComplete]);
 
   return (
-    <Dialog open onClose={onComplete} className="relative z-101">
+    <Dialog open onClose={onComplete} className="relative z-overlay">
       <DialogPanel
         data-boot-screen
         className="fixed inset-0 flex animate-boot-reveal flex-col items-center justify-center bg-desktop text-foreground motion-reduce:animate-none"
@@ -62,7 +63,7 @@ function BootScreen({ onComplete }: BootScreenProps) {
           type="button"
           data-autofocus
           onClick={onComplete}
-          className="absolute bottom-8 rounded-md border border-window-bar-border px-4 py-2 font-mono text-type-label text-body-muted transition-colors hover:border-accent hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
+          className={`absolute bottom-8 rounded-md border border-window-bar-border px-4 py-2 font-mono text-type-label text-body-muted transition-colors hover:border-accent hover:text-foreground ${ControlStyles.focusRing}`}
         >
           {t.bootSkip}{" "}
           <span aria-hidden="true" className="ml-2 text-accent">

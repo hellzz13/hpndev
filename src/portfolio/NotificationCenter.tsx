@@ -1,3 +1,4 @@
+import { NotificationStyles } from "./styles/notifications";
 import {
   Dialog,
   DialogBackdrop,
@@ -26,7 +27,7 @@ function NotificationCenter({
       open={isOpen}
       onClose={onClose}
       transition
-      className="relative z-101"
+      className="relative z-overlay"
     >
       <DialogBackdrop
         transition
@@ -35,7 +36,7 @@ function NotificationCenter({
       <div className="fixed inset-0 overflow-y-auto p-4 pt-16">
         <DialogPanel
           transition
-          className="ml-auto w-96 max-w-notification rounded-app-window border border-window-border bg-window/95 p-5 text-foreground shadow-elevation-app-window backdrop-blur-menubar transition duration-200 ease-out data-[closed]:translate-x-8 data-[closed]:opacity-0 motion-reduce:transition-none motion-reduce:transform-none"
+          className={`ml-auto p-5 transition duration-200 ease-out data-[closed]:translate-x-8 data-[closed]:opacity-0 motion-reduce:transition-none motion-reduce:transform-none ${NotificationStyles.surface}`}
         >
           <header className="mb-5 flex items-center justify-between gap-3">
             <DialogTitle className="m-0 flex items-center gap-2 font-display text-lg">
@@ -56,9 +57,9 @@ function NotificationCenter({
             {t.achievements}
           </p>
           {achievements.snakeDiscovered ? (
-            <article className="rounded-project-card border border-glass-border bg-glass-surface p-4">
+            <article className="rounded-surface border border-glass-border bg-glass-surface p-4">
               <div className="flex items-start gap-3">
-                <span className="rounded-project-card bg-terminal-bar p-3 text-terminal-prompt">
+                <span className={NotificationStyles.achievementIcon}>
                   <FiAward aria-hidden="true" className="h-5 w-5" />
                 </span>
                 <div className="min-w-0">
@@ -83,7 +84,7 @@ function NotificationCenter({
               </button>
             </article>
           ) : (
-            <p className="rounded-project-card border border-dashed border-glass-border p-6 text-type-sm leading-relaxed text-body-muted">
+            <p className="rounded-surface border border-dashed border-glass-border p-6 text-type-sm leading-relaxed text-body-muted">
               {t.notificationsEmpty}
             </p>
           )}

@@ -1,0 +1,26 @@
+{
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+  "[typescript][typescriptreact][javascript][javascriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "editor.quickSuggestions": {
+    "strings": "on"
+  },
+  "tailwindCSS.experimental.classRegex": [
+    [
+      "\\bconst\\s+(?:\\w*(?:Styles?|Classes)|ContentWindowGeometry)\\b\\s*(?::[^=;\\n]+)?=\\s*([\\s\\S]*?)(?=;\\s*(?:\\r?\\n|$)|$)",
+      "\"([^\"\\\\]*(?:\\\\.[^\"\\\\]*)*)\""
+    ],
+    [
+      "\\bconst\\s+(?:\\w*(?:Styles?|Classes)|ContentWindowGeometry)\\b\\s*(?::[^=;\\n]+)?=\\s*([\\s\\S]*?)(?=;\\s*(?:\\r?\\n|$)|$)",
+      "'([^'\\\\]*(?:\\\\.[^'\\\\]*)*)'"
+    ],
+    [
+      "\\bconst\\s+(?:\\w*(?:Styles?|Classes)|ContentWindowGeometry)\\b\\s*(?::[^=;\\n]+)?=\\s*([\\s\\S]*?)(?=;\\s*(?:\\r?\\n|$)|$)",
+      "`([^`]*)`"
+    ]
+  ]
+}

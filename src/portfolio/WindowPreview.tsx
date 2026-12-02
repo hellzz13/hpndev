@@ -1,10 +1,11 @@
+import { ContentStyles } from "./styles/content";
+import { ProjectStyles, ProjectSurfaceStyles } from "./styles/projects";
 import { SnakeBoard } from "./snake/SnakeBoard";
 import type { SnakeState } from "./snake/engine";
 import Image from "next/image";
 import { Apps } from "./constants";
 import type { AppId } from "./constants";
 import { getContent } from "./content";
-import { DesktopStyles } from "./styles";
 import { useLanguage } from "./useLanguage";
 
 type WindowPreviewProps = {
@@ -86,14 +87,14 @@ function WindowPreview({
       );
     if (isProjects)
       return (
-        <div className={DesktopStyles.windowContent}>
-          <span className={DesktopStyles.eyebrow}>{t.selectedWork}</span>
+        <div className={ContentStyles.root}>
+          <span className={ContentStyles.eyebrow}>{t.selectedWork}</span>
           <h2>
             {t.projectsFirst}
             <br />
             <em>{t.projectsLast}</em>
           </h2>
-          <p className={DesktopStyles.lede}>{t.projectsDescription}</p>
+          <p className={ContentStyles.lede}>{t.projectsDescription}</p>
           <div className="mb-5 flex gap-6 border-b border-career-border pb-3 text-type-xs">
             {Projects.map((item, index) => {
               const isSelected = index === selectedProject;
@@ -106,9 +107,9 @@ function WindowPreview({
             })}
           </div>
           <article
-            className={`project-card-${selectedProject} ${DesktopStyles.projectCard}`}
+            className={`${ProjectStyles.card} ${ProjectSurfaceStyles[project.id]}`}
           >
-            <div className={DesktopStyles.projectType}>
+            <div className={ProjectStyles.type}>
               {project.type} <span>↗</span>
             </div>
             <div className="flex items-center gap-3">
@@ -117,7 +118,7 @@ function WindowPreview({
                 alt=""
                 width={48}
                 height={48}
-                className="h-12 w-12 shrink-0 rounded-project-card object-contain"
+                className="h-12 w-12 shrink-0 rounded-surface object-contain"
               />
               <h3>{project.name}</h3>
             </div>
@@ -127,7 +128,7 @@ function WindowPreview({
               {project.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-tag-list border border-current px-2 py-1 text-type-caption"
+                  className="rounded-pill border border-current px-2 py-1 text-type-caption"
                 >
                   {tag}
                 </span>
@@ -138,9 +139,9 @@ function WindowPreview({
       );
     if (isAbout)
       return (
-        <div className={DesktopStyles.windowContent}>
-          <span className={DesktopStyles.eyebrow}>{t.aboutEyebrow}</span>
-          <div className={DesktopStyles.aboutHeading}>
+        <div className={ContentStyles.root}>
+          <span className={ContentStyles.eyebrow}>{t.aboutEyebrow}</span>
+          <div className={ContentStyles.aboutHeading}>
             <Image src="/studying.png" alt="" width={132} height={132} />
             <div>
               <h2>
@@ -153,7 +154,7 @@ function WindowPreview({
           </div>
           <p>{t.aboutDescription}</p>
           <p>{t.aboutOutside}</p>
-          <div className={DesktopStyles.tagList}>
+          <div className={ContentStyles.tags}>
             <span>React</span>
             <span>TypeScript</span>
             <span>Next.js</span>
@@ -163,13 +164,13 @@ function WindowPreview({
       );
     if (isCareer)
       return (
-        <div className={DesktopStyles.windowContent}>
-          <span className={DesktopStyles.eyebrow}>{t.careerEyebrow}</span>
+        <div className={ContentStyles.root}>
+          <span className={ContentStyles.eyebrow}>{t.careerEyebrow}</span>
           <h2>
             {t.career}
             <em>.</em>
           </h2>
-          <div className={DesktopStyles.careerList}>
+          <div className={ContentStyles.careerList}>
             {Experience.map((item) => (
               <article key={item.company}>
                 <div>
@@ -184,10 +185,8 @@ function WindowPreview({
         </div>
       );
     return (
-      <div
-        className={`${DesktopStyles.windowContent} ${DesktopStyles.contactContent}`}
-      >
-        <span className={DesktopStyles.eyebrow}>{t.contactEyebrow}</span>
+      <div className={`${ContentStyles.root} ${ContentStyles.contact}`}>
+        <span className={ContentStyles.eyebrow}>{t.contactEyebrow}</span>
         <h2>
           {t.contactFirst}
           <br />
@@ -195,7 +194,7 @@ function WindowPreview({
         </h2>
         <p>{t.contactDescription}</p>
         <div className="mt-6 space-y-4 text-type-body text-contact-text">
-          <div className="rounded-project-card bg-accent p-4 font-bold text-accent-foreground">
+          <div className="rounded-surface bg-accent p-4 font-bold text-accent-foreground">
             hpalenca13@gmail.com ↗
           </div>
           <div>github.com/hellzz13 ↗</div>

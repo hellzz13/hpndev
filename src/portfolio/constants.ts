@@ -19,6 +19,12 @@ const StackIcons = {
 
 type StackName = keyof typeof StackIcons;
 
+const ProjectIds = {
+  DISCIPLINE_HUB: "discipline-hub",
+  SPEC_STARTER: "project-spec-starter",
+} as const;
+type ProjectId = (typeof ProjectIds)[keyof typeof ProjectIds];
+
 const Apps = {
   TERMINAL: "terminal",
   PROJECTS: "projects",
@@ -58,6 +64,7 @@ const SearchShortcutLabel = "⌘K / Ctrl+K";
 
 const DesktopBreakpoint = "(max-width: 760px)";
 export {
+  ProjectIds,
   Apps,
   AppIds,
   AppInfo,
@@ -67,4 +74,4 @@ export {
   WorkspaceShortcut,
   SearchShortcutLabel,
 };
-export type { AppId, SpaceId, StackName };
+export type { AppId, SpaceId, StackName, ProjectId };

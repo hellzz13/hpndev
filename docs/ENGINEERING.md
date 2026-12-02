@@ -6,11 +6,11 @@
 - O build e o servidor local usam Webpack: o Turbopack falhou ao iniciar o processo de PostCSS neste ambiente.
 - Tailwind como padrão de estilização para páginas e componentes React. Desktop, mesas, janelas e 404 usam os tokens do tema e utilitários Tailwind.
 - npm e `package-lock.json`; sem dependência nova para a primeira entrega.
-- Conteúdo local, sem API ou persistência.
+- Conteúdo local, sem API; persistência restrita à preferência de idioma e conquista local.
 
 ## Organização
 
-`src/pages/index.tsx` compõe a página e conecta as ações dos aplicativos. Em `src/portfolio/`, `constants.ts` reúne IDs e valores estáveis da interface; `content.ts` guarda os textos e listas apresentados; `terminal.ts` interpreta comandos sem depender de React; `useWindowManager.ts` controla o estado das janelas; e `DesktopWindow.tsx` desenha a moldura e implementa o arrasto. `styles.ts` reúne as composições Tailwind; o tema centraliza tokens, e `src/styles/globals.css` contém somente a base compartilhada. O fluxo está explicado em [Janelas e arrasto](WINDOWS.md).
+`src/pages/index.tsx` compõe a página e conecta as ações dos aplicativos. Em `src/portfolio/`, `constants.ts` reúne IDs e valores estáveis da interface; `content.ts` guarda os textos e listas apresentados; `terminal.ts` interpreta comandos sem depender de React; `useWindowManager.ts` controla o estado das janelas; e `DesktopWindow.tsx` desenha a moldura e implementa o arrasto. `styles/` reúne as composições Tailwind por responsabilidade; o tema centraliza tokens, e `src/styles/globals.css` contém somente a base compartilhada. O fluxo está explicado em [Janelas e arrasto](WINDOWS.md).
 
 As mesas `HOME` e `PROJECTS` ficam em `src/portfolio/constants.ts`. A página mantém a mesa ativa e desloca o painel horizontal. `useWindowManager` guarda a mesa de cada janela; abrir um aplicativo a atribui à mesa atual, e a página renderiza somente as janelas dessa mesa. A seção de projetos segue no HTML inicial para indexação, mesmo quando a mesa está inativa.
 
@@ -22,11 +22,14 @@ A troca usa navegação cliente com o mesmo componente de página, sem chave por
 
 ## Estilização
 
-Os tokens de cores, espaçamento, medidas, tipografia e estados ficam em `tailwind.config.js`. Usar nomes semânticos para cores e layout e a escala compartilhada de espaçamento, evitando valores arbitrários no JSX. As composições de utilitários do desktop ficam em `src/portfolio/styles.ts`. Consulte [Tokens visuais](DESIGN_TOKENS.md) para os papéis das cores, exemplos e critérios de revisão.
+Os tokens ficam em `theme/tokens/` e as cores em `theme/palettes/`; `theme/index.mjs` compõe o tema consumido por `tailwind.config.js`. Usar nomes semânticos para cores e layout e a escala compartilhada de espaçamento, evitando valores arbitrários no JSX. As composições de utilitários ficam em `src/portfolio/styles/`, separadas por responsabilidade. Consulte [Tokens visuais](DESIGN_TOKENS.md) para os papéis das cores, exemplos e critérios de revisão.
 
 - Novos componentes, páginas e alterações de estilo devem usar utilitários Tailwind como primeira opção.
 - `globals.css` fica reservado à base compartilhada (diretivas do Tailwind, fontes, reset e variáveis) e a exceções com justificativa técnica forte. Não adicionar estilos específicos de página ou componente por conveniência.
 - Antes de uma exceção, demonstrar por que utilitários, variantes, valores arbitrários ou configuração do Tailwind não resolvem o caso de forma sustentável. Registrar a razão, o escopo e a alternativa avaliada nesta documentação e na entrega.
+- Evitar `!important` no CSS e o modificador `!` do Tailwind. Resolver conflitos com camadas, variantes mutuamente exclusivas e propriedades personalizadas para medidas dinâmicas.
+- A regra global de movimento reduzido em `globals.css` mantém a exceção existente. Ela aplica a preferência do usuário também a pseudo-elementos e conteúdo de bibliotecas, onde variantes locais não cobrem todos os elementos. A duração mínima mantém eventos de fim de animação e transição disponíveis.
+
 - O CSS global existente é legado, não precedente para novas exceções. Migrar em alterações delimitadas, preservando aparência, responsividade, foco e movimento reduzido.
 - Na revisão do diff, conferir a estilização explicitamente: classes novas no global precisam de justificativa documentada. Lint, tipos e build não garantem essa regra por si só.
 
@@ -67,7 +70,7 @@ O ESLint já usa as regras de React Hooks fornecidas pelo Next. Elas ajudam com 
 
 Após cada alteração, formatar os arquivos alterados com o equivalente ao “Format Document”/format on save do VS Code. Respeitar a configuração do workspace, da linguagem e do formatter, incluindo opções de projeto quando existirem. A configuração atual do editor usa Prettier para TypeScript/TSX e `source.fixAll.eslint` ao salvar: aplicar formatação e correções do ESLint nesses arquivos, revisar o diff e só então executar os gates.
 
-O repositório ainda não possui Prettier próprio nem script de formatação. Enquanto isso, usar a instalação disponível na extensão do VS Code, sem adicionar dependência implicitamente. Se o formatter estiver indisponível, informar a limitação; não declarar lint como equivalente à formatação. Evitar formatar arquivos sem relação com a mudança. Aplicar novamente o formatter após ajustes posteriores.
+O repositório usa Prettier local e `npm run format`, com os defaults do formatter, além de `npm run lint:fix`. A adoção da formatação é incremental: `scripts/format.mjs` seleciona arquivos alterados desde `HEAD` (incluindo staged e arquivos novos) e respeita `.prettierignore`. `FORMAT_BASE` permite comparar com outra referência; o CI usa a base do PR ou o commit anterior do push. Arquivos legados intactos não são reformados em massa. A configuração `.vscode/settings.json` mantém format on save e correções ESLint. Aplicar novamente o formatter após ajustes posteriores.
 
 - `npx tsc --noEmit`
 - `npm run lint`
@@ -175,3 +178,45 @@ A seleção reutiliza foco dos botões e `moveWorkspace`, sem alterar a mesa rea
 `NotificationCenter` usa Dialog/transition do Headless UI para foco, Escape e clique fora; o painel direito usa Tailwind e tokens. `AchievementToast` tem o único efeito novo: um timeout externo para dispensar o aviso, com callback estável e cleanup ao sair. React/Next não fornecem a duração do aviso; anúncios usam `role=status` e a abertura do jogo mantém foco anterior. Movimento reduzido remove animações. A central bloqueia atalhos de outros modais e pausa Snake, mantendo os mesmos padrões da busca/overview. O catálogo inclui a central e aliases PT/EN.
 
 `npm run test:achievements` verifica idempotência, persistência/leitura, snapshot SSR, formato inválido, subscribers/cleanup e fallback para armazenamento bloqueado. Verificar em navegador a conquista, indicação de não lida, recarga, idioma, busca, Escape e viewport de 320 px. Sem dependências novas ou CSS global.
+
+## Refatoração do sistema visual
+
+O tema separa primitivos, papéis semânticos, layout, tipografia, superfícies e movimento. Raios reutilizados fora do contexto original foram renomeados (`surface`, `window`, `control`, `pill`, `avatar`, `action`), sem alterar valores. Camadas têm nomes; `WindowMetrics` é compartilhado por CSS e geometria de ponteiro. A troca de perfis continua sincronizando interface e assets.
+
+`DesktopStyles` foi dividido em módulos específicos. Moldura, título, controles, geometria por app, ícones, dock e terminal recebem classes diretamente, reduzindo dependência de descendentes e classes de marcador. `DockButton` concentra o tratamento de todos os botões do dock e os tooltips compartilham uma composição com o launcher. As variantes de projeto usam IDs estáveis em um mapa exaustivo. Keycaps, foco e superfícies de notificação também têm composições compartilhadas. Layouts únicos continuam em Tailwind no próprio componente.
+
+A referência da refatoração é o commit `3e33b71`. A comparação de valores resolvidos dos perfis roxo/verde preserva os valores originais após as renomeações documentadas. A revisão visual usa medidas e estilos computados antes/depois, além das interações existentes. Não foram introduzidos ou alterados efeitos; os fluxos de listeners, timers, armazenamento e framework permanecem os mesmos. O catálogo da busca não muda porque esta entrega não adiciona ações ao visitante. Convenções e exemplos de manutenção estão em `DESIGN_TOKENS.md`.
+
+Resultado da validação desta refatoração: 27 testes existentes, tipos, lint e build aprovados. Na amostra de referência de home, busca, notificações e viewport de 320 px, retângulos, cores, bordas, raios, espaçamentos, fontes, sombras e transforms computados coincidiram. Perfis verde/roxo foram conferidos também pela troca real de interface, logo e favicon, deixando o roxo ativo. Restauração, maximização, redimensionamento e abas de projetos foram exercitados no navegador. Essa comparação cobre os cenários verificados, não uma captura exata de todos os estados possíveis.
+
+## Gates compartilhados com project-spec-starter
+
+Adotamos o mecanismo do checkout local de `project-spec-starter`: Prettier, `recommendedTypeChecked` do typescript-eslint com `projectService`, scripts explícitos e CI. Mantemos as regras Next/Core Web Vitals/React Hooks, ESLint 9 e os testes existentes do Node; não copiamos Vitest, ESLint 10 nem configurações de publicação de um CLI. `react-hooks/exhaustive-deps` é erro e warnings bloqueiam o lint.
+
+- `npm run format` e `npm run lint:fix`: formatação dos arquivos tocados e correções lint.
+- `npm run format:check`, `npm run lint`, `npm run typecheck`, `npm test` e `npm run build`: gates separados; `npm run check` os agrega.
+- `.github/workflows/ci.yml`: executa os gates em PRs e pushes para main, com Node 24, npm ci e permissões somente de leitura. Criar o workflow não configura branch protection; o status só aparecerá após publicação. Nenhum deploy é executado por ele.
+- Formatação incremental é a adaptação ao legado deste portfólio. Para revisar uma branch já commitada: `FORMAT_BASE=origin/main npm run format:check`.
+
+## Auditoria dos efeitos — 29/11/2026
+
+A revisão cobre os efeitos do código atual, incluindo componentes legados. A refatoração visual anterior não introduziu efeitos. Foram conferidos dependências, setup/cleanup e responsabilidade do framework em React 19.2.4/Next 16.4.6, além da documentação React sobre efeitos e stores externos. O lint verifica regras de Hooks, mas não comprova a necessidade de sincronização nem substitui teste de interação.
+
+| Local                                     | Sistema externo / decisão                                                                                                                                                                        | Cleanup e dependências                                                                                    |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| Home: relógio                             | Hora do sistema e intervalo de 60 s; locale formata a leitura. Não é estado derivável apenas de props.                                                                                           | Cancela intervalo; recria ao trocar locale.                                                               |
+| Home: terminal                            | Scroll do DOM após novas linhas; o router não gerencia a rolagem interna do terminal.                                                                                                            | Sem assinatura; depende de lines.                                                                         |
+| useWindowManager                          | matchMedia e requestAnimationFrame inicial para a política mobile; mantém SSR determinístico e aplica a decisão uma vez, sem acompanhar resize. CSS continua responsável pelo layout responsivo. | Cancela frame na desmontagem; efeito de montagem.                                                         |
+| useSearchShortcut / useWorkspaceShortcuts | Listeners document.keydown dos atalhos próprios.                                                                                                                                                 | Remove listeners; estados de bloqueio e callbacks constam nas dependências.                               |
+| useDesktopGestures / useOverviewGestures  | Wheel não passivo para cancelar apenas os gestos reconhecidos; React/Next não implementam a navegação de mesas.                                                                                  | Remove listener; ref mantém acumulador entre assinaturas.                                                 |
+| LanguageSwitcher                          | Pointerdown externo para fechar details; details não fornece light-dismiss como o Dialog.                                                                                                        | Remove listener; ref lê o elemento atual.                                                                 |
+| BootScreen                                | matchMedia de movimento reduzido e timer de fallback; animationend e botão continuam em handlers.                                                                                                | Remove listener e timeout; onComplete estável.                                                            |
+| AchievementToast                          | Timer externo de 6,5 s para dispensar aviso.                                                                                                                                                     | Cancela timeout; onDismiss estável.                                                                       |
+| useSnake                                  | Intervalo do jogo, visibilitychange e blur da janela. Pausa por ações do app continua em handlers.                                                                                               | Cancela intervalo quando inativo; remove os dois listeners ao desmontar.                                  |
+| SwitchThemeToggle (legado)                | Leitura inicial de preferência externa e sincronização da classe dark no DOM.                                                                                                                    | Leitura depende do setter estável; efeito de DOM depende do tema e restaura a classe anterior no cleanup. |
+
+Corrigido no seletor legado: acesso a matchMedia saiu do render; a classe dark passou a ser alterada em efeito, após o commit do React, com restauração no cleanup. Leitura/escrita de localStorage agora toleram armazenamento bloqueado e valores inválidos. A escrita continua no handler do clique. Esse seletor pertence ao Navbar legado, fora das páginas atuais; não interfere na paleta roxa/verde escolhida em build nem adiciona uma ação navegável ao desktop. Nenhum CSS global foi adicionado.
+
+Não duplicamos recursos nativos: Dialog do Headless UI mantém foco/Escape/isolamento, Next atualiza document.documentElement.lang no router instalado e conquistas já usam useSyncExternalStore. Referências: https://react.dev/learn/you-might-not-need-an-effect e https://react.dev/reference/react/useSyncExternalStore. A inicialização responsiva das janelas segue sendo uma política de montagem; mudar isso para assinatura contínua alteraria o comportamento e poderia fechar janelas ao redimensionar.
+
+Limites: auditoria estática e gates automatizados não exercitam todos os ciclos de Strict Mode, foco ou gestos físicos. A revisão visual documentada na refatoração é anterior a esta auditoria; não representa uma nova execução de navegador.

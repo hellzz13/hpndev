@@ -6,7 +6,7 @@
 2. Explorar identidade pessoal com asterisco e iniciais HPN.
 3. Avaliar extensão da visão geral com criação/remoção de mesas e transferência de janelas (escopo ainda a definir).
 4. Validar gestos no trackpad real: sensibilidade, direção e conflitos com atalhos do sistema.
-5. Refatorar tokens e nomenclaturas para desacoplamento e legibilidade.
+5. Refatorar tokens e nomenclaturas — implementado e validado localmente; pendente avaliação/publicação.
 6. Investigar falha de deploy do projeto secundário Vercel `hpndev13` — último da fila por decisão do usuário. O projeto principal `hpndev` está publicado normalmente; a causa da falha secundária ainda depende da consulta aos logs autenticados.
 
 Entregues e publicados em `main` no commit `e3c6bb8`: idiomas, navegação e visão geral das mesas, prévias, atalhos/gestos, busca rápida, Snake, logo e abertura, tema roxo com perfil verde preservado, maximização/restauração e redimensionamento de janelas. Os status detalhados abaixo registram o histórico das entregas; a fila pendente vigente é esta lista.
@@ -203,7 +203,7 @@ Implementado localmente para avaliação: sino no canto superior direito, painel
 
 ## Refactor de tokens e nomenclaturas
 
-Status: solicitado para backlog, sem implementação nesta entrega.
+Status: implementado localmente: tema modular, nomes semânticos, composições por responsabilidade e variantes tipadas sem índice de projeto. Comparação visual e gates concluídos, sem publicação.
 
 Revisar tokens visuais, composições de estilos e nomes de constantes/componentes para reduzir acoplamento e facilitar leitura e manutenção.
 
