@@ -1,3 +1,4 @@
+import { ControlStyles } from "./styles/controls";
 import {
   Dialog,
   DialogBackdrop,
@@ -34,8 +35,6 @@ const PreviewPosition = {
   minimum: 4,
   maximum: 46,
 } as const;
-const FocusStyle =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus";
 
 function WorkspaceOverviewContent({
   currentSpace,
@@ -97,7 +96,7 @@ function WorkspaceOverviewContent({
       >
         <DialogPanel
           transition
-          className="mx-auto flex min-h-dvh w-full max-w-screen-xl origin-center flex-col gap-8 p-8 text-foreground transition duration-300 ease-out data-[closed]:translate-y-3 data-[closed]:scale-105 data-[closed]:opacity-0 motion-reduce:transition-none motion-reduce:!transform-none mobile:gap-6 mobile:p-4"
+          className="mx-auto flex min-h-dvh w-full max-w-screen-xl origin-center flex-col gap-8 p-8 text-foreground transition duration-300 ease-out motion-safe:data-[closed]:translate-y-3 motion-safe:data-[closed]:scale-105 data-[closed]:opacity-0 motion-reduce:transition-none mobile:gap-6 mobile:p-4"
         >
           <header className="flex items-center justify-between gap-4">
             <div>
@@ -112,7 +111,7 @@ function WorkspaceOverviewContent({
               type="button"
               onClick={onClose}
               aria-label={t.closeOverview}
-              className={`rounded-project-card border border-glass-border p-3 hover:bg-glass-surface ${FocusStyle}`}
+              className={`rounded-surface border border-glass-border p-3 hover:bg-glass-surface ${ControlStyles.focusRing}`}
             >
               <FiX aria-hidden="true" />
             </button>
@@ -151,11 +150,11 @@ function WorkspaceOverviewContent({
                   aria-pressed={isActive}
                   onFocus={() => setPreviewSpace(space)}
                   onClick={() => onSelectSpace(space)}
-                  className={`w-full max-w-xs rounded-project-card text-left ${FocusStyle}`}
+                  className={`w-full max-w-xs rounded-surface text-left ${ControlStyles.focusRing}`}
                 >
                   <div
                     aria-hidden="true"
-                    className={`relative aspect-video overflow-hidden rounded-project-card border ${wallpaperStyle} ${surfaceStyle}`}
+                    className={`relative aspect-video overflow-hidden rounded-surface border ${wallpaperStyle} ${surfaceStyle}`}
                   >
                     <span className="absolute left-3 top-3 font-display text-type-label text-hero-muted">
                       <Brand className="h-4 w-auto" />
@@ -214,13 +213,13 @@ function WorkspaceOverviewContent({
           <TransitionChild
             as="section"
             aria-label={t.overviewWindows}
-            className="flex-1 transition duration-300 ease-out data-[closed]:translate-y-4 data-[closed]:opacity-0 data-[enter]:delay-75 data-[leave]:duration-150 motion-reduce:transition-none motion-reduce:!transform-none"
+            className="flex-1 transition duration-300 ease-out motion-safe:data-[closed]:translate-y-4 data-[closed]:opacity-0 data-[enter]:delay-75 data-[leave]:duration-150 motion-reduce:transition-none"
           >
             <h3 className="mb-4 font-mono text-type-label text-body-muted">
               {spaceLabels[previewSpace]} / {t.overviewSelectWindow}
             </h3>
             {isEmpty ? (
-              <p className="rounded-project-card border border-dashed border-glass-border p-8 text-center text-body-muted">
+              <p className="rounded-surface border border-dashed border-glass-border p-8 text-center text-body-muted">
                 {t.overviewEmpty}
               </p>
             ) : (
@@ -236,11 +235,11 @@ function WorkspaceOverviewContent({
                       key={item.id}
                       aria-label={selectionLabel}
                       onClick={() => onSelectWindow(item)}
-                      className={`group w-full min-w-0 max-w-sm text-left ${FocusStyle}`}
+                      className={`group w-full min-w-0 max-w-sm text-left ${ControlStyles.focusRing}`}
                     >
                       <span
                         aria-hidden="true"
-                        className="mx-auto block w-fit max-w-full overflow-hidden rounded-project-card [&>svg]:h-auto [&>svg]:w-auto [&>svg]:max-h-64 [&>svg]:max-w-full border border-window-border bg-window shadow-elevation-dock transition duration-200 group-hover:-translate-y-1 group-hover:border-accent group-hover:ring-2 group-hover:ring-accent motion-reduce:transform-none motion-reduce:transition-none"
+                        className="mx-auto block w-fit max-w-full overflow-hidden rounded-surface [&>svg]:h-auto [&>svg]:w-auto [&>svg]:max-h-64 [&>svg]:max-w-full border border-window-border bg-window shadow-elevation-dock transition duration-200 group-hover:-translate-y-1 group-hover:border-accent group-hover:ring-2 group-hover:ring-accent motion-reduce:transform-none motion-reduce:transition-none"
                       >
                         {renderPreview(item.id)}
                       </span>
@@ -283,7 +282,7 @@ function WorkspaceOverview({
       onClose={onClose}
       transition
       unmount
-      className="relative z-101"
+      className="relative z-overlay"
     >
       <WorkspaceOverviewContent {...props} onClose={onClose} />
     </Dialog>

@@ -1,4 +1,20 @@
-import { DesktopStyles } from "@/portfolio/styles";
+import { DockButton, DockStates } from "@/portfolio/DockButton";
+import { TooltipStyles } from "@/portfolio/styles/tooltip";
+import { TerminalStyles } from "@/portfolio/styles/terminal";
+import { ContentStyles } from "@/portfolio/styles/content";
+import {
+  ProjectStyles,
+  ProjectSurfaceStyles,
+} from "@/portfolio/styles/projects";
+import { DesktopStyles } from "@/portfolio/styles/desktop";
+import { SystemBarStyles } from "@/portfolio/styles/systemBar";
+import { HeroStyles } from "@/portfolio/styles/hero";
+import {
+  LauncherStyles,
+  LauncherIconStyles,
+} from "@/portfolio/styles/launcher";
+import { WindowStyles } from "@/portfolio/styles/window";
+import { DockStyles } from "@/portfolio/styles/dock";
 import Head from "next/head";
 import dynamic from "next/dynamic";
 import { Brand } from "@/portfolio/Brand";
@@ -283,37 +299,40 @@ function Home() {
     if (isTerminalApp)
       return (
         <div
-          className={`terminal-body ${DesktopStyles.terminalBody}`}
+          className={`terminal-body ${TerminalStyles.body}`}
           onClick={() => inputRef.current?.focus()}
         >
-          <div className={`terminal-intro ${DesktopStyles.terminalIntro}`}>
-            HÉLIO OS <span>v1.0</span>
+          <div className={`terminal-intro ${TerminalStyles.intro}`}>
+            HÉLIO OS <span className={TerminalStyles.version}>v1.0</span>
             <br />
             {t.terminalIntro}
           </div>
           {lines.map((line, index) => (
             <div
-              className={`terminal-line ${DesktopStyles.terminalLine}`}
+              className={`terminal-line ${TerminalStyles.line}`}
               key={`${index}-${line.command}`}
             >
               <div>
-                <span className={`prompt ${DesktopStyles.prompt}`}>
+                <span className={`prompt ${TerminalStyles.prompt}`}>
                   helio@portfolio ~ %{" "}
                 </span>
                 {line.command}
               </div>
-              <p>{line.output}</p>
+              <p className={TerminalStyles.output}>{line.output}</p>
             </div>
           ))}
           <form
-            className={`terminal-form ${DesktopStyles.terminalForm}`}
+            className={`terminal-form ${TerminalStyles.form}`}
             onSubmit={(event) => {
               event.preventDefault();
               runCommand(command);
             }}
           >
-            <label htmlFor="terminal-command">helio@portfolio ~ %</label>
+            <label className={TerminalStyles.prompt} htmlFor="terminal-command">
+              helio@portfolio ~ %
+            </label>
             <input
+              className={TerminalStyles.input}
               id="terminal-command"
               ref={inputRef}
               value={command}
@@ -329,8 +348,8 @@ function Home() {
     if (isProjectsApp) {
       const project = Projects[selectedProject];
       return (
-        <div className={`window-content ${DesktopStyles.windowContent}`}>
-          <span className={`eyebrow ${DesktopStyles.eyebrow}`}>
+        <div className={`window-content ${ContentStyles.root}`}>
+          <span className={`eyebrow ${ContentStyles.eyebrow}`}>
             {t.selectedWork}
           </span>
           <h2>
@@ -338,11 +357,11 @@ function Home() {
             <br />
             <em>{t.projectsLast}</em>
           </h2>
-          <p className={`lede ${DesktopStyles.lede}`}>
+          <p className={`lede ${ContentStyles.lede}`}>
             {t.projectsDescription}
           </p>
           <div
-            className={`project-tabs ${DesktopStyles.projectTabs}`}
+            className={`project-tabs ${ProjectStyles.tabs}`}
             role="tablist"
             aria-label={t.projects}
           >
@@ -363,10 +382,10 @@ function Home() {
             })}
           </div>
           <article
-            className={`project-card project-card-${selectedProject} ${DesktopStyles.projectCard}`}
+            className={`project-card ${ProjectStyles.card} ${ProjectSurfaceStyles[project.id]}`}
             role="tabpanel"
           >
-            <div className={`project-type ${DesktopStyles.projectType}`}>
+            <div className={`project-type ${ProjectStyles.type}`}>
               {project.type}
               <FiArrowUpRight />
             </div>
@@ -374,7 +393,7 @@ function Home() {
             <p>{project.summary}</p>
             <p className="project-detail">{project.detail}</p>
             <StackTags tags={project.tags} />
-            <div className={`project-links ${DesktopStyles.projectLinks}`}>
+            <div className={`project-links ${ProjectStyles.links}`}>
               {project.links.map((link) => (
                 <a
                   key={link.href}
@@ -392,11 +411,11 @@ function Home() {
     }
     if (isAboutApp)
       return (
-        <div className={`window-content ${DesktopStyles.windowContent}`}>
-          <span className={`eyebrow ${DesktopStyles.eyebrow}`}>
+        <div className={`window-content ${ContentStyles.root}`}>
+          <span className={`eyebrow ${ContentStyles.eyebrow}`}>
             {t.aboutEyebrow}
           </span>
-          <div className={`about-heading ${DesktopStyles.aboutHeading}`}>
+          <div className={`about-heading ${ContentStyles.aboutHeading}`}>
             <Image
               src="/studying.png"
               width={132}
@@ -414,7 +433,7 @@ function Home() {
           </div>
           <p>{t.aboutDescription}</p>
           <p>{t.aboutOutside}</p>
-          <div className={`tag-list muted ${DesktopStyles.tagList}`}>
+          <div className={`tag-list muted ${ContentStyles.tags}`}>
             <span>React</span>
             <span>TypeScript</span>
             <span>Next.js</span>
@@ -424,16 +443,16 @@ function Home() {
       );
     if (isCareerApp)
       return (
-        <div className={`window-content ${DesktopStyles.windowContent}`}>
-          <span className={`eyebrow ${DesktopStyles.eyebrow}`}>
+        <div className={`window-content ${ContentStyles.root}`}>
+          <span className={`eyebrow ${ContentStyles.eyebrow}`}>
             {t.careerEyebrow}
           </span>
           <h2>
             {t.career}
             <em>.</em>
           </h2>
-          <p className={`lede ${DesktopStyles.lede}`}>{t.careerDescription}</p>
-          <div className={`career-list ${DesktopStyles.careerList}`}>
+          <p className={`lede ${ContentStyles.lede}`}>{t.careerDescription}</p>
+          <div className={`career-list ${ContentStyles.careerList}`}>
             {Experience.map((item) => (
               <article key={item.company}>
                 <div>
@@ -449,9 +468,9 @@ function Home() {
       );
     return (
       <div
-        className={`window-content contact-content ${DesktopStyles.windowContent} ${DesktopStyles.contactContent}`}
+        className={`window-content contact-content ${ContentStyles.root} ${ContentStyles.contact}`}
       >
-        <span className={`eyebrow ${DesktopStyles.eyebrow}`}>
+        <span className={`eyebrow ${ContentStyles.eyebrow}`}>
           {t.contactEyebrow}
         </span>
         <h2>
@@ -461,13 +480,13 @@ function Home() {
         </h2>
         <p>{t.contactDescription}</p>
         <a
-          className={`contact-link primary ${DesktopStyles.contactLink}`}
+          className={`contact-link primary ${ContentStyles.contactLink}`}
           href="mailto:hpalenca13@gmail.com"
         >
           hpalenca13@gmail.com <FiArrowUpRight />
         </a>
         <a
-          className={`contact-link ${DesktopStyles.contactLink}`}
+          className={`contact-link ${ContentStyles.contactLink}`}
           href="https://github.com/hellzz13"
           target="_blank"
           rel="noopener noreferrer"
@@ -475,7 +494,7 @@ function Home() {
           <FiGithub /> github.com/hellzz13 <FiArrowUpRight />
         </a>
         <a
-          className={`contact-link ${DesktopStyles.contactLink}`}
+          className={`contact-link ${ContentStyles.contactLink}`}
           href="https://www.linkedin.com/in/hpneto/"
           target="_blank"
           rel="noopener noreferrer"
@@ -514,21 +533,23 @@ function Home() {
         />
       </Head>
       <div
-        className={`desktop ${DesktopStyles.desktop} origin-center transition duration-300 ease-out motion-reduce:transition-none motion-reduce:transform-none ${isOverviewOpen ? "scale-95 opacity-80" : "scale-100 opacity-100"}`}
+        className={`desktop ${DesktopStyles.root} origin-center transition duration-300 ease-out motion-reduce:transition-none motion-reduce:transform-none ${isOverviewOpen ? "scale-95 opacity-80" : "scale-100 opacity-100"}`}
         data-space={currentSpace}
       >
-        <header className={`menubar ${DesktopStyles.menubar}`}>
-          <div>
+        <header className={`menubar ${SystemBarStyles.root}`}>
+          <div
+            className={`${SystemBarStyles.group} ${SystemBarStyles.standardGroup}`}
+          >
             <Brand compactOnMobile />
             <span
-              className={`menubar-separator ${DesktopStyles.menubarSeparator}`}
+              className={`menubar-separator ${SystemBarStyles.separator}`}
             />{" "}
-            <span className={`menubar-section ${DesktopStyles.menubarSection}`}>
+            <span className={`menubar-section ${SystemBarStyles.section}`}>
               {t.portfolio}
             </span>
           </div>
           <nav
-            className={`workspace-switcher ${DesktopStyles.workspaceSwitcher}`}
+            className={`workspace-switcher ${SystemBarStyles.workspaceSwitcher}`}
             aria-label={t.workspaces}
           >
             <button
@@ -560,11 +581,13 @@ function Home() {
               <FiGrid aria-hidden="true" className="h-3.5 w-3.5" />
             </button>
           </nav>
-          <div className="mobile:!gap-1">
-            <span className={`available ${DesktopStyles.available}`}>
+          <div
+            className={`${SystemBarStyles.group} ${SystemBarStyles.compactGroup}`}
+          >
+            <span className={`available ${SystemBarStyles.availability}`}>
               ● &nbsp; {t.available}
             </span>
-            <time>{time}</time>
+            <time className={SystemBarStyles.clock}>{time}</time>
             <LanguageSwitcher />
             <button
               type="button"
@@ -586,14 +609,14 @@ function Home() {
           </div>
         </header>
         <div
-          className={`space-track ${isProjectsSpace ? "show-projects" : ""} ${DesktopStyles.spaceTrack}`}
+          className={`space-track ${isProjectsSpace ? "show-projects" : ""} ${DesktopStyles.track}`}
         >
           <main
-            className={`desktop-main ${DesktopStyles.desktopMain}`}
+            className={`desktop-main ${DesktopStyles.main}`}
             inert={!isHomeSpace}
           >
-            <section className={`hero ${DesktopStyles.hero}`}>
-              <span className={`eyebrow ${DesktopStyles.eyebrow}`}>
+            <section className={`hero ${HeroStyles.root}`}>
+              <span className={`eyebrow ${ContentStyles.eyebrow}`}>
                 ✳ &nbsp; {t.welcome}
               </span>
               <h1>
@@ -606,17 +629,17 @@ function Home() {
               <p>{t.heroDescription}</p>
               <button
                 type="button"
-                className={`hero-action ${DesktopStyles.heroAction}`}
+                className={`hero-action ${HeroStyles.primaryAction}`}
                 onClick={() => openApp(Apps.PROJECTS)}
               >
                 {t.exploreProjects} <FiArrowUpRight />
               </button>
-              <span className={`hero-secondary ${DesktopStyles.heroSecondary}`}>
+              <span className={`hero-secondary ${HeroStyles.secondaryAction}`}>
                 <WorkspaceShortcutHint />
               </span>
             </section>
             <nav
-              className={`desktop-icons ${DesktopStyles.desktopIcons}`}
+              className={`desktop-icons ${LauncherStyles.list}`}
               data-snake-unlocked={isSnakeUnlocked}
               aria-label={t.desktopApps}
             >
@@ -630,10 +653,11 @@ function Home() {
                       type="button"
                       key={id}
                       data-tooltip={label}
+                      className={`${LauncherStyles.button} ${TooltipStyles.trigger}`}
                       onClick={() => openApp(id)}
                     >
                       <span
-                        className={`desktop-icon icon-${id} ${DesktopStyles.desktopIcon}`}
+                        className={`desktop-icon icon-${id} ${LauncherStyles.icon} ${LauncherIconStyles[id]}`}
                       >
                         <Icon aria-hidden="true" />
                       </span>
@@ -644,15 +668,13 @@ function Home() {
             </nav>
           </main>
           <section
-            className={`portfolio-index ${DesktopStyles.portfolioIndex}`}
+            className={`portfolio-index ${ProjectStyles.workspace}`}
             id="projects"
             aria-labelledby="projects-heading"
             inert={!isProjectsSpace}
           >
-            <div
-              className={`portfolio-index-heading ${DesktopStyles.portfolioIndexHeading}`}
-            >
-              <span className={`eyebrow ${DesktopStyles.eyebrow}`}>
+            <div className={`portfolio-index-heading ${ProjectStyles.heading}`}>
+              <span className={`eyebrow ${ContentStyles.eyebrow}`}>
                 {t.projectsWorkspace}
               </span>
               <h2 id="projects-heading">
@@ -661,16 +683,14 @@ function Home() {
               </h2>
               <p>{t.featuredDescription}</p>
             </div>
-            <div
-              className={`portfolio-index-grid ${DesktopStyles.portfolioIndexGrid}`}
-            >
+            <div className={`portfolio-index-grid ${ProjectStyles.grid}`}>
               {Projects.map((project, index) => (
                 <article
-                  className={`portfolio-index-card ${DesktopStyles.portfolioIndexCard}`}
+                  className={`portfolio-index-card ${ProjectStyles.summaryCard}`}
                   key={project.name}
                 >
                   <span
-                    className={`portfolio-index-number ${DesktopStyles.portfolioIndexNumber}`}
+                    className={`portfolio-index-number ${ProjectStyles.number}`}
                   >
                     {project.number} / {project.type}
                   </span>
@@ -679,7 +699,7 @@ function Home() {
                   <p>{project.detail}</p>
                   <StackTags tags={project.tags} />
                   <div
-                    className={`portfolio-index-actions ${DesktopStyles.portfolioIndexActions}`}
+                    className={`portfolio-index-actions ${ProjectStyles.actions}`}
                   >
                     <button
                       type="button"
@@ -706,7 +726,7 @@ function Home() {
             </div>
           </section>
         </div>
-        <div className={`windows-layer ${DesktopStyles.windowsLayer}`}>
+        <div className={`windows-layer ${WindowStyles.layer}`}>
           {windows.filter(isWindowVisible).map((item) => {
             const label = appLabel(item.id);
             const title =
@@ -744,11 +764,11 @@ function Home() {
             );
           })}
         </div>
-        <footer className={`desktop-footer ${DesktopStyles.desktopFooter}`}>
+        <footer className={`desktop-footer ${DesktopStyles.footer}`}>
           <span>© {new Date().getFullYear()} Hélio Palença</span>
           <span>{t.madeWith} ✳</span>
         </footer>
-        <nav className={`dock ${DesktopStyles.dock}`} aria-label={t.dock}>
+        <nav className={`dock ${DockStyles.root}`} aria-label={t.dock}>
           {visibleAppIds.map((id) => {
             const { Icon } = AppInfo[id];
             const label = appLabel(id);
@@ -762,38 +782,47 @@ function Home() {
                 : t.dockClosed;
             const tooltip = `${label} · ${stateLabel}`;
             const actionLabel = isMinimized ? t.restoreApp : t.open;
-            const stateStyle = isMinimized
-              ? "minimized"
+            const dockState = isMinimized
+              ? DockStates.MINIMIZED
               : isOpen
-                ? "running"
-                : "";
+                ? DockStates.OPEN
+                : DockStates.CLOSED;
             return (
-              <button
+              <DockButton
                 type="button"
                 key={id}
-                data-tooltip={tooltip}
+                tooltip={tooltip}
                 aria-label={`${actionLabel} ${label} · ${stateLabel}`}
-                className={stateStyle}
+                state={dockState}
                 onClick={() => openApp(id)}
               >
                 <Icon aria-hidden="true" />
-              </button>
+              </DockButton>
             );
           })}
-          <button
+          <DockButton
             type="button"
             aria-label={t.searchTitle}
             aria-haspopup="dialog"
             aria-expanded={isSearchOpen}
             aria-keyshortcuts="Meta+k Control+k"
-            data-tooltip={`${t.searchTitle} · ${SearchShortcutLabel}`}
+            tooltip={`${t.searchTitle} · ${SearchShortcutLabel}`}
             onClick={() => setSearchOpen(true)}
           >
             <FiSearch aria-hidden="true" />
-          </button>
+          </DockButton>
         </nav>
       </div>
-      {isBooting && <BootScreen onComplete={finishBoot} />}
+      {isBooting && (
+        <>
+          <div
+            data-boot-cover
+            aria-hidden="true"
+            className="pointer-events-none fixed inset-0 z-overlay hidden items-center justify-center bg-desktop [@media(scripting:enabled)_and_(prefers-reduced-motion:no-preference)]:[body:not(:has([data-boot-screen]))_&]:flex"
+          />
+          <BootScreen onComplete={finishBoot} />
+        </>
+      )}
       {isAchievementToastVisible && !isNotificationsOpen && (
         <AchievementToast
           onDismiss={dismissAchievementToast}

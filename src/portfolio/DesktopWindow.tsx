@@ -1,6 +1,17 @@
-import { DesktopStyles } from "@/portfolio/styles";
+import { WindowStyles, WindowGeometryStyles } from "./styles/window";
+import {
+  WindowMetrics,
+  WindowDockOffset,
+  WindowReservedHeight,
+} from "../../theme/tokens/windowMetrics.mjs";
 import { useRef } from "react";
-import type { KeyboardEvent, MouseEvent, PointerEvent, ReactNode } from "react";
+import type {
+  CSSProperties,
+  KeyboardEvent,
+  MouseEvent,
+  PointerEvent,
+  ReactNode,
+} from "react";
 import { FiMinimize2, FiMaximize2, FiMinus, FiX } from "react-icons/fi";
 import {
   ResizeEdges,
@@ -10,10 +21,13 @@ import {
 } from "./windowResize";
 import type { ResizeEdge, ResizeFrame, WindowGeometry } from "./windowResize";
 import type { AppId } from "./constants";
-import { DesktopBreakpoint } from "./constants";
+import { Apps, DesktopBreakpoint } from "./constants";
 import { useLanguage } from "./useLanguage";
 
-const ResizeSettings = { margin: 12, dockFallbackSpace: 84 } as const;
+const ResizeSettings = {
+  margin: WindowMetrics.gutter,
+  dockFallbackSpace: WindowDockOffset,
+} as const;
 const WindowMinimumSizes = {
   terminal: { width: 320, height: 220 },
   projects: { width: 360, height: 300 },
@@ -234,33 +248,60 @@ function DesktopWindow({
     const canToggle = !isControl && !isMobile;
     if (canToggle) onToggleMaximize();
   }
+  const isTerminal = id === Apps.TERMINAL;
+  const surfaceStyle = isTerminal
+    ? WindowStyles.terminalSurface
+    : WindowStyles.surface;
+  const headerSurfaceStyle = isTerminal
+    ? WindowStyles.terminalHeaderSurface
+    : WindowStyles.headerSurface;
+  const titleColor = isTerminal
+    ? WindowStyles.terminalTitleColor
+    : WindowStyles.titleColor;
+  const geometry = WindowGeometryStyles[id];
+  const hasCustomWidth = position.width !== undefined;
+  const hasCustomHeight = position.height !== undefined;
+  const widthStyle = hasCustomWidth
+    ? WindowStyles.resizedWidth
+    : geometry.width;
+  const heightStyle = hasCustomHeight
+    ? WindowStyles.resizedHeight
+    : geometry.height;
+  const limitStyle = hasCustomWidth ? "" : WindowStyles.defaultLimit;
+  const geometryStyle = position.maximized
+    ? WindowStyles.maximized
+    : `${geometry.position} ${widthStyle} ${heightStyle} ${limitStyle} ${WindowStyles.translated}`;
+  const mobileGeometryStyle = isTerminal
+    ? WindowStyles.mobileTerminal
+    : WindowStyles.mobileContent;
+  const headerStateStyle = position.maximized
+    ? WindowStyles.maximizedHeader
+    : WindowStyles.draggableHeader;
+  const windowStyle: CSSProperties &
+    Record<`--window-${string}`, string | undefined> = {
+    zIndex: position.z,
+    "--window-width": hasCustomWidth
+      ? `min(${position.width}px, calc(100vw - ${WindowMetrics.gutter * 2}px))`
+      : undefined,
+    "--window-height": hasCustomHeight
+      ? `min(${position.height}px, calc(100dvh - ${WindowReservedHeight}px))`
+      : undefined,
+    "--window-transform": `translate(${position.x}px, ${position.y}px)`,
+  };
   const maximizeLabel = position.maximized ? t.restoreWindow : t.maximize;
   const MaximizeIcon = position.maximized ? FiMinimize2 : FiMaximize2;
 
   return (
     <section
-      className={`app-window window-${id} ${DesktopStyles.appWindow}`}
+      className={`app-window window-${id} ${WindowStyles.frame} ${geometryStyle} ${mobileGeometryStyle} ${surfaceStyle}`}
       data-maximized={position.maximized}
       data-resized={position.width !== undefined}
-      style={{
-        zIndex: position.z,
-        width:
-          !position.maximized && position.width
-            ? `min(${position.width}px, calc(100vw - 24px))`
-            : undefined,
-        height:
-          !position.maximized && position.height
-            ? `min(${position.height}px, calc(100dvh - 156px))`
-            : undefined,
-        transform: position.maximized
-          ? undefined
-          : `translate(${position.x}px, ${position.y}px)`,
-      }}
+      style={windowStyle}
       aria-label={`${t.window} ${label}`}
       onPointerDown={onFocus}
     >
       <div
-        className={`window-bar ${DesktopStyles.windowBar}`}
+        className={`window-bar ${WindowStyles.header} ${headerSurfaceStyle} ${headerStateStyle}`}
         onDoubleClick={toggleFromHeader}
         onPointerDown={startDrag}
         onPointerMove={drag}
@@ -268,36 +309,39 @@ function DesktopWindow({
         onPointerCancel={stopDrag}
         onLostPointerCapture={stopDrag}
       >
-        <div className={`window-controls ${DesktopStyles.windowControls}`}>
+        <div className={`window-controls ${WindowStyles.controls}`}>
           <button
             type="button"
-            className={`close ${DesktopStyles.close}`}
+            className={`close ${WindowStyles.control} ${WindowStyles.closeControl}`}
             onClick={onClose}
             aria-label={`${t.close} ${label}`}
           >
-            <FiX />
+            <FiX aria-hidden="true" className={WindowStyles.controlIcon} />
           </button>
           <button
             type="button"
-            className={`minimize ${DesktopStyles.minimize}`}
+            className={`minimize ${WindowStyles.control} ${WindowStyles.minimizeControl}`}
             onClick={onMinimize}
             aria-label={`${t.minimize} ${label}`}
           >
-            <FiMinus />
+            <FiMinus aria-hidden="true" className={WindowStyles.controlIcon} />
           </button>
           <button
             type="button"
-            className="bg-control-status mobile:!hidden"
+            className={`${WindowStyles.control} ${WindowStyles.maximizeControl}`}
             onClick={onToggleMaximize}
             aria-label={`${maximizeLabel} ${label}`}
             title={`${maximizeLabel} ${label}`}
             aria-pressed={position.maximized}
           >
-            <MaximizeIcon aria-hidden="true" />
+            <MaximizeIcon
+              aria-hidden="true"
+              className={WindowStyles.controlIcon}
+            />
           </button>
         </div>
-        <span>{title}</span>
-        <i />
+        <span className={`${WindowStyles.title} ${titleColor}`}>{title}</span>
+        <i aria-hidden="true" className={WindowStyles.headerSpacer} />
       </div>
       {children}
       {!position.maximized &&
@@ -307,7 +351,7 @@ function DesktopWindow({
             type="button"
             aria-label={`${t.resizeWindow} ${label}: ${resizeLabels[edge]}`}
             title={t.resizeKeyboardHint}
-            className={`absolute z-10 hidden touch-none border-0 bg-transparent p-0 focus-visible:bg-accent/30 focus-visible:outline-focus desktop:block ${ResizeHandleStyles[edge]}`}
+            className={`absolute z-raised hidden touch-none border-0 bg-transparent p-0 focus-visible:bg-accent/30 focus-visible:outline-focus desktop:block ${ResizeHandleStyles[edge]}`}
             onPointerDown={(event) => beginResize(event, edge)}
             onPointerMove={continueResize}
             onPointerUp={endResize}

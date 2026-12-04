@@ -2,6 +2,10 @@
 
 Leia `PROJECT.md`, `docs/ENGINEERING.md` e `docs/BUSINESS_RULES.md` antes de alterar o site. Preserve as decisões e mudanças locais existentes. Não invente capacidades dos projetos apresentados; confira seus repositórios ou peça o conteúdo necessário. Siga as convenções de constantes, condições nomeadas e exports no fim descritas em `docs/ENGINEERING.md`. Antes de concluir, confronte o diff com as regras aplicáveis desses documentos. Use npm e não adicione dependências sem necessidade. Valide lint, tipos e build antes de concluir mudanças de código. Não publique sem autorização específica.
 
+Tokens e composições: antes de criar valores ou abstrações, consulte `docs/DESIGN_TOKENS.md`. Reutilize papéis existentes; compartilhe repetições que representam a mesma decisão e mantenha variantes visuais no menor módulo coerente. Mudanças de organização devem preservar os valores e o visual.
+
+IntelliSense: ao adotar constantes de classes Tailwind, preservar autocomplete e hover nas strings e arrays com `.join(" ")`. Usar os sufixos `Style`, `Styles` ou `Classes` reconhecidos pelo workspace e seguir `docs/DESIGN_TOKENS.md`; verificar a configuração ao criar outra forma de composição.
+
 Estilização: use Tailwind como padrão em páginas e componentes. CSS global específico exige uma exceção técnica forte, documentada conforme `docs/ENGINEERING.md`. Confira essa regra na revisão do diff.
 
 Busca rápida: ao adicionar ou alterar um aplicativo, projeto, mesa, comando ou ação acessível ao visitante, atualizar também o catálogo pesquisável e seus termos PT/EN. Conferir que o resultado executa a mesma ação dos controles existentes. Novos recursos não podem ficar ausentes da busca; registrar uma exceção apenas quando o item não for uma ação ou conteúdo navegável.

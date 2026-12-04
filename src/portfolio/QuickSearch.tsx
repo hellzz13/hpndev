@@ -1,3 +1,4 @@
+import { ControlStyles } from "./styles/controls";
 import {
   Dialog,
   DialogBackdrop,
@@ -47,8 +48,7 @@ const SearchIcons = {
   [SearchActions.OVERVIEW]: FiCommand,
   [SearchActions.GOOGLE]: FiGlobe,
 } satisfies Record<SearchAction["kind"], IconType>;
-const KeyStyle =
-  "rounded border border-window-border border-b-2 bg-window-bar px-1.5 py-1 font-mono text-type-caption text-window-title";
+const SearchKeycapStyle = `${ControlStyles.keycap} text-window-title`;
 const MaxQueryLength = 200;
 
 function SearchBody({ onClose, onSelect, inputRef }: SearchBodyProps) {
@@ -84,7 +84,7 @@ function SearchBody({ onClose, onSelect, inputRef }: SearchBodyProps) {
 
   return (
     <>
-      <div className="flex items-center gap-3 rounded-t-project-card border-b border-window-bar-border px-5 py-4 focus-within:ring-1 focus-within:ring-inset focus-within:ring-accent mobile:px-4">
+      <div className="flex items-center gap-3 rounded-t-surface border-b border-window-bar-border px-5 py-4 focus-within:ring-1 focus-within:ring-inset focus-within:ring-accent mobile:px-4">
         <FiSearch className="h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
         <DialogTitle className="sr-only">{t.searchTitle}</DialogTitle>
         <input
@@ -102,7 +102,7 @@ function SearchBody({ onClose, onSelect, inputRef }: SearchBodyProps) {
           placeholder={t.searchPlaceholder}
           autoComplete="off"
           spellCheck={false}
-          className="h-10 min-w-0 flex-1 border-0 bg-transparent p-0 text-type-base leading-normal text-foreground placeholder:text-body-muted focus-visible:!outline-none mobile:text-base"
+          className="h-10 min-w-0 flex-1 border-0 bg-transparent p-0 text-type-base leading-normal text-foreground placeholder:text-body-muted focus-visible:outline-none mobile:text-base"
           onChange={(event) => {
             setQuery(event.target.value);
             setActiveIndex(0);
@@ -135,9 +135,9 @@ function SearchBody({ onClose, onSelect, inputRef }: SearchBodyProps) {
           type="button"
           onClick={onClose}
           aria-label={t.searchClose}
-          className="rounded-tooltip px-2 py-2 text-body-muted hover:bg-glass-surface"
+          className="rounded-control px-2 py-2 text-body-muted hover:bg-glass-surface"
         >
-          <kbd className={KeyStyle}>Esc</kbd>
+          <kbd className={SearchKeycapStyle}>Esc</kbd>
         </button>
       </div>
       <div
@@ -175,7 +175,7 @@ function SearchBody({ onClose, onSelect, inputRef }: SearchBodyProps) {
               tabIndex={-1}
               onClick={() => onSelect(entry.action)}
               onMouseMove={() => setActiveIndex(index)}
-              className={`flex w-full items-center gap-3 rounded-project-card px-3 py-3 text-left ${selectedStyle}`}
+              className={`flex w-full items-center gap-3 rounded-surface px-3 py-3 text-left ${selectedStyle}`}
             >
               <Icon
                 className="h-5 w-5 shrink-0 text-accent"
@@ -204,10 +204,10 @@ function SearchBody({ onClose, onSelect, inputRef }: SearchBodyProps) {
       </div>
       <footer className="flex flex-wrap items-center gap-3 border-t border-window-bar-border px-5 py-3 font-mono text-type-caption text-body-muted">
         <span>
-          <kbd className={KeyStyle}>↑ ↓</kbd> {t.searchNavigate}
+          <kbd className={SearchKeycapStyle}>↑ ↓</kbd> {t.searchNavigate}
         </span>
         <span>
-          <kbd className={KeyStyle}>↵</kbd> {t.searchSelect}
+          <kbd className={SearchKeycapStyle}>↵</kbd> {t.searchSelect}
         </span>
         <span className="ml-auto">{SearchShortcutLabel}</span>
       </footer>
@@ -249,7 +249,7 @@ function QuickSearch({ isOpen, onClose, onSelect }: SearchProps) {
       <Dialog
         onClose={close}
         initialFocus={inputRef}
-        className="relative z-101 font-sans text-foreground"
+        className="relative z-overlay font-sans text-foreground"
       >
         <DialogBackdrop
           transition
@@ -258,7 +258,7 @@ function QuickSearch({ isOpen, onClose, onSelect }: SearchProps) {
         <div className="fixed inset-0 overflow-y-auto px-4 py-16 mobile:py-6">
           <DialogPanel
             transition
-            className="mx-auto w-full max-w-2xl overflow-hidden rounded-project-card border border-window-border bg-window shadow-elevation-dock transition duration-200 data-[closed]:scale-95 data-[closed]:opacity-0 motion-reduce:transition-none motion-reduce:!transform-none"
+            className="mx-auto w-full max-w-2xl overflow-hidden rounded-surface border border-window-border bg-window shadow-elevation-dock transition duration-200 motion-safe:data-[closed]:scale-95 data-[closed]:opacity-0 motion-reduce:transition-none"
           >
             <SearchBody onClose={close} onSelect={select} inputRef={inputRef} />
           </DialogPanel>

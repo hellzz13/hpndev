@@ -73,13 +73,13 @@ function LanguageSwitcher() {
     >
       <summary
         aria-label={t.language}
-        className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-tooltip px-2 py-1.5 font-mono text-type-label text-foreground hover:bg-glass-highlight focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus [&::-webkit-details-marker]:hidden"
+        className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-control px-2 py-1.5 font-mono text-type-label text-foreground hover:bg-glass-highlight focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus [&::-webkit-details-marker]:hidden"
       >
         <FiGlobe className="h-3.5 w-3.5" aria-hidden="true" />{" "}
         {activeOption.short}
       </summary>
       <div
-        className="absolute right-0 top-full z-101 mt-2 w-48 rounded-project-card border border-glass-border bg-window p-2 text-foreground shadow-elevation-dock"
+        className="absolute right-0 top-full z-overlay mt-2 w-48 rounded-surface border border-glass-border bg-window p-2 text-foreground shadow-elevation-dock"
         aria-label={t.languageOptions}
         aria-busy={pending}
       >
@@ -96,7 +96,7 @@ function LanguageSwitcher() {
               aria-pressed={isSelectedLocale}
               disabled={pending}
               onClick={() => void selectLanguage(option.id)}
-              className="flex w-full items-center justify-between rounded-tooltip px-2 py-2 text-left text-type-xs hover:bg-glass-highlight disabled:opacity-60"
+              className="flex w-full items-center justify-between rounded-control px-2 py-2 text-left text-type-xs hover:bg-glass-highlight disabled:opacity-60"
             >
               {option.label}{" "}
               {isSelectedLocale && (

@@ -1,9 +1,15 @@
-import type { StackName } from "./constants";
+import { ProjectIds } from "./constants";
+import type { ProjectId, StackName } from "./constants";
 import { Locales } from "./locales";
 import type { Locale } from "./locales";
-import { translateProjects, EnglishExperience, EnglishInitialTerminalLines } from "./content.en";
+import {
+  translateProjects,
+  EnglishExperience,
+  EnglishInitialTerminalLines,
+} from "./content.en";
 
 type PortfolioProject = {
+  id: ProjectId;
   name: string;
   logo: string;
   type: string;
@@ -16,6 +22,7 @@ type PortfolioProject = {
 
 const Projects = [
   {
+    id: ProjectIds.DISCIPLINE_HUB,
     name: "DisciplineHub",
     logo: "/projects/disciplinehub-transparent.png",
     type: "Produto web · em desenvolvimento",
@@ -37,6 +44,7 @@ const Projects = [
     ],
   },
   {
+    id: ProjectIds.SPEC_STARTER,
     name: "project-spec-starter",
     logo: "/projects/project-spec-starter.svg",
     type: "CLI · versão 1.0.0",
@@ -109,7 +117,11 @@ const EnglishProjects = translateProjects(Projects);
 function getContent(locale: Locale) {
   const isEnglish = locale === Locales.ENGLISH;
   return isEnglish
-    ? { Projects: EnglishProjects, Experience: EnglishExperience, InitialTerminalLines: EnglishInitialTerminalLines }
+    ? {
+        Projects: EnglishProjects,
+        Experience: EnglishExperience,
+        InitialTerminalLines: EnglishInitialTerminalLines,
+      }
     : { Projects, Experience, InitialTerminalLines };
 }
 

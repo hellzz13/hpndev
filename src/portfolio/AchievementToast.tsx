@@ -1,3 +1,4 @@
+import { NotificationStyles } from "./styles/notifications";
 import { useEffect } from "react";
 import { FiAward, FiX } from "react-icons/fi";
 import { useLanguage } from "./useLanguage";
@@ -12,10 +13,10 @@ function AchievementToast({ onDismiss, onOpen }: AchievementToastProps) {
   return (
     <aside
       aria-label={t.achievementUnlocked}
-      className="fixed right-4 top-16 z-100 w-96 max-w-notification animate-notification-in rounded-app-window border border-window-border bg-window/95 p-4 text-foreground shadow-elevation-app-window backdrop-blur-menubar motion-reduce:animate-none"
+      className={`fixed right-4 top-16 z-chrome animate-notification-in p-4 motion-reduce:animate-none ${NotificationStyles.surface}`}
     >
       <div className="flex items-start gap-3">
-        <span className="rounded-project-card bg-terminal-bar p-3 text-terminal-prompt">
+        <span className={NotificationStyles.achievementIcon}>
           <FiAward aria-hidden="true" className="h-5 w-5" />
         </span>
         <div className="min-w-0 flex-1" role="status">
