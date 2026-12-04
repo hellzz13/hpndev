@@ -813,7 +813,16 @@ function Home() {
           </DockButton>
         </nav>
       </div>
-      {isBooting && <BootScreen onComplete={finishBoot} />}
+      {isBooting && (
+        <>
+          <div
+            data-boot-cover
+            aria-hidden="true"
+            className="pointer-events-none fixed inset-0 z-overlay hidden items-center justify-center bg-desktop [@media(scripting:enabled)_and_(prefers-reduced-motion:no-preference)]:[body:not(:has([data-boot-screen]))_&]:flex"
+          />
+          <BootScreen onComplete={finishBoot} />
+        </>
+      )}
       {isAchievementToastVisible && !isNotificationsOpen && (
         <AchievementToast
           onDismiss={dismissAchievementToast}
